@@ -1,5 +1,4 @@
-# Built packages
-*.deb
+# Build artifacts (keep .deb for distribution)
 *.changes
 *.buildinfo
 
