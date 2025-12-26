@@ -6,8 +6,7 @@
 # Build directories
 hyphanet_*/
 
-# JAR files (download during build)
-*.jar
+# Keep JAR files for binary distribution
 
 # Editor files
 *~
