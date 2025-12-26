@@ -1,0 +1,16 @@
+# Built packages
+*.deb
+*.changes
+*.buildinfo
+
+# Build directories
+hyphanet_*/
+
+# JAR files (download during build)
+*.jar
+
+# Editor files
+*~
+*.swp
+.vscode/
+.idea/

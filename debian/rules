@@ -1,0 +1,49 @@
+#!/usr/bin/make -f
+# Hyphanet Debian rules
+# Copyright (C) 2025 blubskye
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# Source: https://github.com/blubskye/hyphanet_deb
+
+export DH_VERBOSE = 1
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Nothing to build - using pre-built JARs
+
+override_dh_auto_install:
+	# Create directories
+	install -d $(CURDIR)/debian/hyphanet/opt/hyphanet
+	install -d $(CURDIR)/debian/hyphanet/opt/hyphanet/lib
+	install -d $(CURDIR)/debian/hyphanet/var/lib/hyphanet
+	install -d $(CURDIR)/debian/hyphanet/usr/bin
+
+	# Install JAR files
+	install -m 644 freenet.jar $(CURDIR)/debian/hyphanet/opt/hyphanet/
+	install -m 644 freenet-ext.jar $(CURDIR)/debian/hyphanet/opt/hyphanet/lib/
+
+	# Install wrapper config
+	install -m 644 wrapper.conf $(CURDIR)/debian/hyphanet/opt/hyphanet/
+
+	# Install run script
+	install -m 755 run.sh $(CURDIR)/debian/hyphanet/opt/hyphanet/
+
+	# Create symlink
+	ln -s /opt/hyphanet/run.sh $(CURDIR)/debian/hyphanet/usr/bin/hyphanet
+
+override_dh_installsystemd:
+	dh_installsystemd --name=hyphanet
